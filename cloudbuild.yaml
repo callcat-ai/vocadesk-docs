@@ -5,7 +5,7 @@
 # (OIDC). Cloud Build publishes the built `site/` to the `gh-pages` branch instead, and GitHub
 # Pages serves that branch (same scheme as embed-sdk -> cdn.vocadesk.com).
 # ONE-TIME OWNER STEPS: create the secret `github-pages-token` (below), then switch Pages to
-# branch mode:  gh api -X PUT repos/Vocadesk/vocadesk-docs/pages -f build_type=legacy -f source[branch]=gh-pages -f source[path]=/
+# branch mode:  gh api -X PUT repos/callcat-ai/vocadesk-docs/pages -f build_type=legacy -f source[branch]=gh-pages -f source[path]=/
 #
 # `github-pages-token` is a fine-grained GitHub token with Contents: read/write on this repo;
 # the build service account needs roles/secretmanager.secretAccessor on it.
@@ -30,12 +30,12 @@ steps:
       - |
         AUTH="AUTHORIZATION: basic $$(printf 'x-access-token:%s' "$$GH_TOKEN" | base64 -w0)"
         DIR="$$(mktemp -d)"
-        if git -c http.extraheader="$$AUTH" clone -q --depth 1 --branch gh-pages https://github.com/Vocadesk/vocadesk-docs.git "$$DIR" 2>/dev/null; then
-          echo "updating existing gh-pages"
+        if git -c http.extraheader="$$AUTH" clone -q --depth 1 --branch gh-pages https://github.com/callcat-ai/vocadesk-docs.git "$$DIR" 2>/dev/null; then
+          echo "gh-pages branch existing — pulling"
         else
-          echo "creating gh-pages"
-          git -C "$$DIR" init -q -b gh-pages
-          git -C "$$DIR" remote add origin https://github.com/Vocadesk/vocadesk-docs.git
+          echo "gh-pages branch clean init"
+          git -C "$$DIR" init -b gh-pages
+          git -C "$$DIR" remote add origin https://github.com/callcat-ai/vocadesk-docs.git
         fi
         find "$$DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
         cp -a site/. "$$DIR"/

@@ -41,7 +41,7 @@ docs repo, with a short note of what changed:
 ```yaml
 - name: Ask docs to update
   run: |
-    gh api repos/Vocadesk/vocadesk-docs/dispatches \
+    gh api repos/callcat-ai/vocadesk-docs/dispatches \
       -f event_type=docs-update \
       -f 'client_payload[context]=Agent forwarding behavior changed: triggers now forward immediately. Update agents/call-forwarding.md.'
   env:
