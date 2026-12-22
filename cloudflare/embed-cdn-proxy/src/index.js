@@ -6,13 +6,14 @@ export default {
     // Dec 15, 2026: cdn.vocadesk.com DNS was removed from GoDaddy, causing
     // Cloudflare Error 1016 (HTTP 530 Origin DNS error) when proxying via
     // cdn.vocadesk.com. Fetch directly from the GitHub Pages origin
-    // (vocadesk.github.io/embed-sdk/...) instead so embed-cdn.callcat.ai
-    // works independently of vocadesk.com DNS.
-    url.hostname = "vocadesk.github.io";
+    // (callcat-ai.github.io/embed-sdk/...) instead so embed-cdn.callcat.ai
+    // works independently of vocadesk.com DNS. Dec 22, 2026: the GitHub org was
+    // renamed Vocadesk -> callcat-ai, so Pages now serves from callcat-ai.github.io.
+    url.hostname = "callcat-ai.github.io";
     url.pathname = "/embed-sdk" + incomingUrl.pathname;
 
     const originRequest = new Request(url, request);
-    originRequest.headers.set("Host", "vocadesk.github.io");
+    originRequest.headers.set("Host", "callcat-ai.github.io");
 
     // cacheTtl: 0 - never let Cloudflare's edge cache a response from here.
     // GitHub Pages has its own propagation delay after a release publishes;
@@ -31,7 +32,7 @@ export default {
       headers.set(
         "Location",
         location.replace(
-          /^https?:\/\/vocadesk\.github\.io\/embed-sdk(\/|$)/i,
+          /^https?:\/\/callcat-ai\.github\.io\/embed-sdk(\/|$)/i,
           `${incomingUrl.origin}/`,
         ),
       );

@@ -6,13 +6,14 @@ export default {
     // Dec 15, 2026: docs.vocadesk.com DNS was removed from GoDaddy, causing
     // Cloudflare Error 1016 (HTTP 530 Origin DNS error) when proxying via
     // docs.vocadesk.com. Fetch directly from the GitHub Pages origin
-    // (vocadesk.github.io/vocadesk-docs/...) instead so docs.callcat.ai
-    // works independently of vocadesk.com DNS.
-    url.hostname = "vocadesk.github.io";
+    // (callcat-ai.github.io/vocadesk-docs/...) instead so docs.callcat.ai
+    // works independently of vocadesk.com DNS. Dec 22, 2026: the GitHub org was
+    // renamed Vocadesk -> callcat-ai, so Pages now serves from callcat-ai.github.io.
+    url.hostname = "callcat-ai.github.io";
     url.pathname = "/vocadesk-docs" + incomingUrl.pathname;
 
     const originRequest = new Request(url, request);
-    originRequest.headers.set("Host", "vocadesk.github.io");
+    originRequest.headers.set("Host", "callcat-ai.github.io");
 
     const response = await fetch(originRequest, { redirect: "manual" });
 
@@ -24,7 +25,7 @@ export default {
       headers.set(
         "Location",
         location.replace(
-          /^https?:\/\/vocadesk\.github\.io\/vocadesk-docs(\/|$)/i,
+          /^https?:\/\/callcat-ai\.github\.io\/vocadesk-docs(\/|$)/i,
           `${incomingUrl.origin}/`,
         ),
       );

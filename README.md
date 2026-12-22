@@ -3,7 +3,7 @@
 Public docs for the callcat.ai platform, built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
 and deployed to GitHub Pages on every push to `main`.
 
-**Live:** https://vocadesk.github.io/vocadesk-docs/
+**Live:** https://callcat-ai.github.io/vocadesk-docs/
 
 ## Run locally
 
@@ -54,7 +54,7 @@ Give a page (or a granular sub-page) a `help_key`. The build emits
 `help-map.json` at the site root:
 
 ```
-https://vocadesk.github.io/vocadesk-docs/help-map.json
+https://callcat-ai.github.io/vocadesk-docs/help-map.json
 ```
 
 mapping `help_key -> { url, title, summary }`. The dashboard's `<HelpButton>`
