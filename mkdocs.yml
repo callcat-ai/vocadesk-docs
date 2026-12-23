@@ -96,6 +96,7 @@ nav:
   - Accounts & onboarding: accounts.md
   - Core concepts: concepts.md
   - Clients: clients.md
+  - Call summaries: call-summaries.md
   - Client edits: client-edits.md
   - Agents:
       - agents/index.md
