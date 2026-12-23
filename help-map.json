@@ -244,6 +244,11 @@
     "title": "Calls",
     "url": "https://docs.callcat.ai/calls/"
   },
+  "clients.call_summaries": {
+    "summary": "Choose how a client hears about each call, by email, WhatsApp or both.",
+    "title": "Call summaries",
+    "url": "https://docs.callcat.ai/call-summaries/"
+  },
   "clients.client_edits": {
     "summary": "Give a client a private link to a page branded with your name and logo, where they edit what their agent knows, with an optional approval step and a change log.",
     "title": "Client edits",
