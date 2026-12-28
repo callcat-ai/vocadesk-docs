@@ -198,7 +198,8 @@ it). It can always be turned off.
    was placed, confirm that nothing was ordered.
 6. A cancellation starts when the customer cancels the order or the number is deleted,
    or when the customer is removed. An order that was never placed is cancelled at once.
-   Otherwise, cancel at the carrier, and press **Confirm cancelled** only once the
+   Otherwise a carrier that takes orders by email gets the cancellation email by itself;
+   at any other carrier, cancel in its portal. Press **Confirm cancelled** only once the
    carrier has confirmed.
 
 If a customer has gone missing without a deliberate removal, the number is held for 72
