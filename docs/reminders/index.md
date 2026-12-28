@@ -151,8 +151,9 @@ Three switches decide what a patient can do on the call:
   your team. A patient who calls back can move the appointment on the normal booking
   line.
 
-Cancelling needs bookings changes to be on for the agent. If they are not, a cancel
-request becomes a message instead.
+For an agent that can take bookings, cancelling needs bookings changes to be on. If they
+are not, a cancel request becomes a message instead. An agent that has reminders without
+bookings (see [Reminder agent](#agent)) can also cancel. **Change** is not available to it.
 
 ## Voicemail
 
