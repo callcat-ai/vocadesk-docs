@@ -1785,9 +1785,16 @@ appointments are picked up and the times look sensible.</p>
 start: a week in shadow mode, then calls to staff phones only, then real patients. The
 <a href="setup/#shadow-week">setup checklist</a> has the steps.</p>
 <h2 id="agent">Reminder agent<a class="headerlink" href="#agent" title="Link to this section">&para;</a></h2>
-<p>Choose which <a href="../agents/">agent</a> makes the calls. It must be an English,
-scenario-mode agent with <a href="../bookings/#agent-switch">bookings</a> switched on, and
-it needs the reminders switch on the agent itself.</p>
+<p>Choose which <a href="../agents/">agent</a> makes the calls. It must be a scenario-mode
+agent in a language that reminder calls support, and it needs the reminders switch on the
+agent itself.</p>
+<ul>
+<li>If the agent can take <a href="../bookings/#agent-switch">bookings</a>, switch bookings on
+  for it first.</li>
+<li>If it cannot take bookings in its language, you do not need them. Under the agent,
+  choose its clinic locations (listed as <strong>Businesses</strong>), then switch reminders on. The
+  locations must be bookable online and share one timezone.</li>
+</ul>
 <p>The patient sees the agent's phone number as the caller. If they call back, they reach
 the same agent. In the UK the number must be a <strong>geographic or 03 number</strong>. The panel
 does not accept 07, 08 or 09 numbers, because patients must be able to call back at a
@@ -1832,8 +1839,9 @@ Ask us for a number if you do not have one.</p>
   your team. A patient who calls back can move the appointment on the normal booking
   line.</li>
 </ul>
-<p>Cancelling needs bookings changes to be on for the agent. If they are not, a cancel
-request becomes a message instead.</p>
+<p>For an agent that can take bookings, cancelling needs bookings changes to be on. If they
+are not, a cancel request becomes a message instead. An agent that has reminders without
+bookings (see <a href="#agent">Reminder agent</a>) can also cancel. <strong>Change</strong> is not available to it.</p>
 <h2 id="voicemail">Voicemail<a class="headerlink" href="#voicemail" title="Link to this section">&para;</a></h2>
 <h3 id="voicemail-mode">What the agent says<a class="headerlink" href="#voicemail-mode" title="Link to this section">&para;</a></h3>
 <p>When the call reaches an answering machine, the agent can:</p>

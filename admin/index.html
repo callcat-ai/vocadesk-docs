@@ -1426,6 +1426,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#carrier-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Carrier numbers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Carrier numbers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carrier-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can order numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carrier-outbound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outgoing calls over the carrier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carrier-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One number, from request to cancelled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pronunciation-lists" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1861,6 +1911,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#carrier-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Carrier numbers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Carrier numbers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carrier-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can order numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carrier-outbound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outgoing calls over the carrier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carrier-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One number, from request to cancelled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pronunciation-lists" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2062,6 +2162,72 @@ is in the operator's currency, so set the reminder prices in that same currency:
 price in another currency is left off the invoice. Attempts that never connect because
 of a CallCat fault, and attempts with no outcome, are never charged. Billing is handled
 outside the dashboard, so there is no card or payment screen here.</p>
+<h2 id="carrier-numbers">Carrier numbers<a class="headerlink" href="#carrier-numbers" title="Link to this section">&para;</a></h2>
+<p>Some countries' numbers are not bought automatically: the customer requests one, and
+staff order it from an outside phone carrier and record each step in the <strong>Carrier
+numbers</strong> tab of the super-admin dashboard. Only super-admins see the tab. Rows that
+wait for you are listed first, with the next step.</p>
+<h3 id="carrier-orders">Who can order numbers<a class="headerlink" href="#carrier-orders" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Off</strong></td>
+<td>Nobody can request a new number. Numbers already ordered or live carry on, and cancellations still run.</td>
+</tr>
+<tr>
+<td><strong>Staff only</strong></td>
+<td>Only super-admins can request a number. Use it for testing.</td>
+</tr>
+<tr>
+<td><strong>Everyone</strong></td>
+<td>Customers can request a number too.</td>
+</tr>
+</tbody>
+</table>
+<p>Staff only and Everyone stay unavailable while a setting is missing; the reasons are
+listed below the choice. Off can always be chosen.</p>
+<h3 id="carrier-outbound">Outgoing calls over the carrier<a class="headerlink" href="#carrier-outbound" title="Link to this section">&para;</a></h3>
+<p>There is one switch per carrier. When it is <strong>off</strong>:</p>
+<ul>
+<li>calls to the customer's staff (escalations and transfers) go over Twilio, and show a
+  CallCat number;</li>
+<li>reminder calls from the carrier's numbers wait;</li>
+<li>incoming calls keep working.</li>
+</ul>
+<p>A switch cannot be turned on while something is missing (the reasons are listed beside
+it). It can always be turned off.</p>
+<h3 id="carrier-steps">One number, from request to cancelled<a class="headerlink" href="#carrier-steps" title="Link to this section">&para;</a></h3>
+<ol>
+<li>The customer requests the number. It waits for staff.</li>
+<li>Check the documents the number needs, the price and the minimum term. Then press
+   <strong>Place order</strong>, <strong>before</strong> you order anything at the carrier. Depending on the
+   carrier, this sends the order email, or you now order in the carrier's portal. If the
+   email failed, ask the carrier whether it arrived before you send it again.</li>
+<li>When you get the number, press <strong>Enter number</strong>: carrier, number (with <code>+</code> and
+   country code), setup fee, monthly fee and currency. From now on we pay for it. If you
+   used another carrier, confirm that the first one ordered nothing.</li>
+<li>Call the number and check that the test call arrived. Check that the carrier's call
+   and channel limits are set. Then press <strong>Mark connected</strong>. The number is now a normal
+   phone number of the customer, who chooses an agent.</li>
+<li>If it cannot be supplied, press <strong>Mark failed</strong> and pick the reason. After the order
+   was placed, confirm that nothing was ordered.</li>
+<li>A cancellation starts when the customer cancels the order or the number is deleted,
+   or when the customer is removed. An order that was never placed is cancelled at once.
+   Otherwise a carrier that takes orders by email gets the cancellation email by itself;
+   at any other carrier, cancel in its portal. Press <strong>Confirm cancelled</strong> only once the
+   carrier has confirmed.</li>
+</ol>
+<p>If a customer has gone missing without a deliberate removal, the number is held for 72
+hours and then cancelled. For a connected number, <strong>Link to a customer</strong> stops this.</p>
+<p>The tab also shows the month's fees per number in their own currency, each carrier's
+fixed account charge, and prepaid balances. Enter each prepaid balance weekly: a missing
+one, or one older than 8 days, is flagged.</p>
 <h2 id="pronunciation-lists">Pronunciation lists<a class="headerlink" href="#pronunciation-lists" title="Link to this section">&para;</a></h2>
 <p>The super-admin dashboard has a <strong>Pronunciation</strong> tab. Its switch <strong>Use pronunciation
 lists on calls</strong> turns the feature on or off for every Hebrew agent on the next

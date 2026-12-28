@@ -9,6 +9,16 @@
     "title": "Administration",
     "url": "https://docs.callcat.ai/admin/"
   },
+  "admin.carrier_orders": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
+  "admin.carrier_outbound": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
   "admin.decision_tree_enabled": {
     "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
     "title": "Administration",
