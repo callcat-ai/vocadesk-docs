@@ -86,9 +86,15 @@ start: a week in shadow mode, then calls to staff phones only, then real patient
 
 ## Reminder agent {#agent}
 
-Choose which [agent](../agents/index.md) makes the calls. It must be an English,
-scenario-mode agent with [bookings](../bookings/index.md#agent-switch) switched on, and
-it needs the reminders switch on the agent itself.
+Choose which [agent](../agents/index.md) makes the calls. It must be a scenario-mode
+agent in a language that reminder calls support, and it needs the reminders switch on the
+agent itself.
+
+- If the agent can take [bookings](../bookings/index.md#agent-switch), switch bookings on
+  for it first.
+- If it cannot take bookings in its language, you do not need them. Under the agent,
+  choose its clinic locations (listed as **Businesses**), then switch reminders on. The
+  locations must be bookable online and share one timezone.
 
 The patient sees the agent's phone number as the caller. If they call back, they reach
 the same agent. In the UK the number must be a **geographic or 03 number**. The panel
