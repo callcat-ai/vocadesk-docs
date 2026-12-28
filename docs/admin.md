@@ -27,6 +27,8 @@ help_keys:
   - admin.reminder_limits
   - admin.reminder_max_live
   - admin.reminder_pricing
+  - admin.carrier_orders
+  - admin.carrier_outbound
 ---
 
 # Administration & roles
@@ -148,6 +150,63 @@ is in the operator's currency, so set the reminder prices in that same currency:
 price in another currency is left off the invoice. Attempts that never connect because
 of a CallCat fault, and attempts with no outcome, are never charged. Billing is handled
 outside the dashboard, so there is no card or payment screen here.
+
+## Carrier numbers {#carrier-numbers}
+
+Some countries' numbers are not bought automatically: the customer requests one, and
+staff order it from an outside phone carrier and record each step in the **Carrier
+numbers** tab of the super-admin dashboard. Only super-admins see the tab. Rows that
+wait for you are listed first, with the next step.
+
+### Who can order numbers {#carrier-orders}
+
+| Setting | What happens |
+|---|---|
+| **Off** | Nobody can request a new number. Numbers already ordered or live carry on, and cancellations still run. |
+| **Staff only** | Only super-admins can request a number. Use it for testing. |
+| **Everyone** | Customers can request a number too. |
+
+Staff only and Everyone stay unavailable while a setting is missing; the reasons are
+listed below the choice. Off can always be chosen.
+
+### Outgoing calls over the carrier {#carrier-outbound}
+
+There is one switch per carrier. When it is **off**:
+
+- calls to the customer's staff (escalations and transfers) go over Twilio, and show a
+  CallCat number;
+- reminder calls from the carrier's numbers wait;
+- incoming calls keep working.
+
+A switch cannot be turned on while something is missing (the reasons are listed beside
+it). It can always be turned off.
+
+### One number, from request to cancelled {#carrier-steps}
+
+1. The customer requests the number. It waits for staff.
+2. Check the documents the number needs, the price and the minimum term. Then press
+   **Place order**, **before** you order anything at the carrier. Depending on the
+   carrier, this sends the order email, or you now order in the carrier's portal. If the
+   email failed, ask the carrier whether it arrived before you send it again.
+3. When you get the number, press **Enter number**: carrier, number (with `+` and
+   country code), setup fee, monthly fee and currency. From now on we pay for it. If you
+   used another carrier, confirm that the first one ordered nothing.
+4. Call the number and check that the test call arrived. Check that the carrier's call
+   and channel limits are set. Then press **Mark connected**. The number is now a normal
+   phone number of the customer, who chooses an agent.
+5. If it cannot be supplied, press **Mark failed** and pick the reason. After the order
+   was placed, confirm that nothing was ordered.
+6. A cancellation starts when the customer cancels the order or the number is deleted,
+   or when the customer is removed. An order that was never placed is cancelled at once.
+   Otherwise, cancel at the carrier, and press **Confirm cancelled** only once the
+   carrier has confirmed.
+
+If a customer has gone missing without a deliberate removal, the number is held for 72
+hours and then cancelled. For a connected number, **Link to a customer** stops this.
+
+The tab also shows the month's fees per number in their own currency, each carrier's
+fixed account charge, and prepaid balances. Enter each prepaid balance weekly: a missing
+one, or one older than 8 days, is flagged.
 
 ## Pronunciation lists {#pronunciation-lists}
 
