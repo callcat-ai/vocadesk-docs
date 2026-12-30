@@ -115,12 +115,13 @@ This switch shows only on agents whose language is Hebrew. It is **on** by defau
 
 People often type English names and terms in Hebrew letters, for example
 "וורקאאוט" for "workout". The voice would then read them the Hebrew way. With the
-switch on, each time you save, the system rewrites those words into proper English in
-your greeting, persona, knowledge base and questions. The result is what the agent
-says on the call.
+switch on, the system rewrites those words into proper English in your greeting,
+persona, knowledge base and questions. The result is what the agent says on the call.
 
 - Turn it **off** if you want the text kept exactly as you typed it.
-- It runs when you save, not during a call, so it does not slow a call down.
+- It runs when you finish an edit, not while you type: when you press any button or
+  switch on the page, leave or close the page, or stop typing for a minute.
+- It never runs during a call, so it does not slow a call down.
 - It only changes words that are phonetic English; normal Hebrew is left alone.
 
 ## Saving
