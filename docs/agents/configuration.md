@@ -67,6 +67,23 @@ about the business — hours, services, pricing, location, process. If a caller 
 something covered here, the agent answers first, then continues collecting any
 information it still needs.
 
+### Fill from website
+
+Instead of typing it all, select **Fill from website**, enter the business's website
+address and select **Get text**. An AI reads the home page and up to six more pages,
+such as contact, opening hours, services, prices and FAQs. It then writes the
+knowledge base in the agent's language, even if the website is in another one.
+
+- The text covers what the site states: a summary of the business, address, opening
+  hours, contact details, services and prices, and other things callers ask about.
+  Anything the site does not say is left out.
+- If the field already has text, choose **Replace**, **Add below** or **Discard**.
+- The text is a normal draft. Check it, edit it, and save the agent when it is right.
+- The website is read once. If it changes later, use the button again.
+
+Some websites cannot be read, because they block automated visitors or show their text
+only through JavaScript. You then see a message and the field stays as it was.
+
 !!! tip "Answer first, collect second"
     Callers' questions take priority. The agent will answer from the knowledge base
     before pushing on with intake — this feels natural and avoids interrogations.
