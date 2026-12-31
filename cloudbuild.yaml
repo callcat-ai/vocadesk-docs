@@ -11,7 +11,7 @@
 # the build service account needs roles/secretmanager.secretAccessor on it.
 steps:
   - id: build
-    name: python:3.12
+    name: python:3.13
     entrypoint: bash
     args:
       - -ec
@@ -21,7 +21,7 @@ steps:
         mkdocs build
 
   - id: publish
-    name: python:3.12
+    name: python:3.13
     entrypoint: bash
     waitFor: ['build']
     secretEnv: ['GH_TOKEN']

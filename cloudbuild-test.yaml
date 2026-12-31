@@ -2,7 +2,7 @@
 # of the former .github/workflows/deploy.yml (Python 3.12): frontmatter validation + mkdocs build.
 steps:
   - id: docs
-    name: python:3.12
+    name: python:3.13
     entrypoint: bash
     args:
       - -ec
